@@ -1,12 +1,14 @@
 # aftergrid
 
-Open-source analytics skills for the agent someone already uses. The product is the practice: sharper questions, inspected data, checked calculations, challenged conclusions, and lessons that later work actually retrieves. The optional Engine adds typed Findings, retained evidence, and publication controls. Portable skill output is not an Engine Finding.
+A one-page rules file, [`rules/analytics.md`](rules/analytics.md), for teams whose agents answer questions about shared metrics. Fourteen optional skills cover longer procedures. The optional Engine adds typed Findings, retained evidence, and publication controls. Portable skill output is not an Engine Finding.
 
 This file is for agents working **on** aftergrid. Product vocabulary is in [`CONTEXT.md`](CONTEXT.md). Reader-facing copy may use plain words.
 
 ## Product direction
 
-Skills-first for the Tuesday launch. aftergrid should be the analytics counterpart to [Matt Pocock's skills](https://github.com/mattpocock/skills), [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin), and [pstack](https://github.com/cursor/plugins/tree/main/pstack): installable judgment, a short path to first use, worked examples with provenance, and teaching that names a failure mode. The Engine remains optional. Do not lead with CLI architecture, Instance layout, or publication machinery.
+Rules first. In the [December 2026 trials](evals/2026-12-analytics-rules/README.md) the rules file stopped agents changing existing reports and passing off unconfirmed definitions, and installing the skills did not beat a short instruction file on analysis questions. Lead with the rules and that evidence. Do not claim the skills improve judgment, or that an agent would miss something without them, unless a new trial shows it. Do not edit `rules/analytics.md` without rerunning the shared-metric trial; `tests/evals.test.mjs` pins the tested version.
+
+Skills stay installable and optional. The Engine remains optional. Do not lead with CLI architecture, Instance layout, or publication machinery.
 
 Ordinary skill use must not require the Engine, an Instance, GitHub approval, a manifest, or an adapter. A CSV, notebook, SQL client, or unfinished question is a valid start.
 
@@ -21,6 +23,9 @@ Ordinary skill use must not require the Engine, an Instance, GitHub approval, a 
 
 | Path | What lives there |
 | --- | --- |
+| `rules/analytics.md` | The product's front door. Pinned to the tested version. |
+| `evals/` | Trials with saved replies and a scorer. Published numbers must match it. |
+| `docs/evidence.md` | What the trials showed, for readers. |
 | `skills/<name>/SKILL.md` | The skill. Portable procedure first. Optional Engine path in `references/engine-workflow.md`. |
 | `docs/skills/<name>.md` | Human docs page. Orients a person choosing the skill; does not copy the runbook. |
 | `docs/skills/engine/<name>.md` | Engine detail for people running the CLI. Not published on the site. |
@@ -54,7 +59,7 @@ node scripts/build-site.mjs --check
 node scripts/audit-site.mjs
 ```
 
-Sources: `docs/skills/`, `docs/guides/`, `docs/examples/`, `docs/fieldnotes/`, `site/content/skills.json`, `site/assets/`. Commit generated `site/` output with the source change. Paths are relative so GitHub Pages can serve `/aftergrid/`.
+Sources: `docs/evidence.md`, `docs/skills/`, `docs/guides/`, `docs/examples/`, `docs/fieldnotes/`, `site/content/skills.json`, `site/assets/`. Commit generated `site/` output with the source change. Paths are relative so GitHub Pages can serve `/aftergrid/`.
 
 Do not claim browser QA, visual contrast, or live harness parity from the offline audit. The site test checks generation, links, and structure.
 

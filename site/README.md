@@ -20,6 +20,7 @@ byte-stable and committed so GitHub Pages can serve it directly.
 - `content/skills.json`: catalog summaries, stages, suggested prompts, outputs and each skill's least start, with `start_source` the sentence in its `SKILL.md` behind it.
 - `docs/skills/<name>.md`: skill detail-page bodies. Invocation is read from each `skills/<name>/SKILL.md`.
 - `docs/guides/quickstart.md`: `/start/`.
+- `docs/evidence.md`: `/evidence/`.
 - `docs/guides/skill-workflows.md`: `/guides/skill-workflows/`.
 - `docs/guides/what-runs-where.md`: `/guides/what-runs-where/`; a test checks each per-skill row against `content/skills.json` and that skill's `SKILL.md`.
 - `docs/doctrine.md`: `/doctrine/`; a test checks every quote against the skill it names.
