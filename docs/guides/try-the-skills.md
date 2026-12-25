@@ -4,7 +4,7 @@ description: A guided demo of diagnose-change and make-the-call on synthetic dat
 kicker: Optional skills
 ---
 
-The skills are optional procedures for specific jobs. In [our trials](../evidence.md) installing them didn't improve an agent's answers over a short instruction file, so [start with the rules](quickstart.md) and add a skill when you want its procedure or its output format.
+The skills are optional procedures for specific jobs. [On three real-data questions](../evidence.md), installing them didn't beat a short instruction file, so [start with the rules](quickstart.md) and add a skill when you want its procedure or its output format.
 
 Conversion fell from 8.8% to 6.2%. Someone will say roll back signup. Direct went 10% → 11%. Paid went 4% → 5%. Paid grew from 2,000 to 8,000 of the 10,000 sessions.
 

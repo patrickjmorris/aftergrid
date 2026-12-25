@@ -1,8 +1,8 @@
 # Trials: what changes when an agent has analytics rules
 
-Run 2026-12-24 on real New York City data. Four tests, 210 scored runs, each test's pass rule written before its scored runs ([prereg/](prereg)). `node score.mjs` tallies the outcome tables from the label saved beside each reply in [results/](results). It doesn't regrade the replies; read them to check a label.
+Run 2026-12-24 on real New York City data. Four tests, 210 runs, 209 of them scored, each test's pass rule written before its scored runs ([prereg/](prereg)). `node score.mjs` tallies the outcome tables from the label saved beside each reply in [results/](results). It doesn't regrade the replies; read them to check a label.
 
-**Result:** [`rules/analytics.md`](../../rules/analytics.md), 258 words, stopped agents changing existing reports and passing off an unconfirmed definition as settled. Installing the fourteen aftergrid skills didn't beat a generic instruction file.
+**Result:** [`rules/analytics.md`](../../rules/analytics.md), 258 words, stopped agents changing existing reports and passing off an unconfirmed definition as settled. Installing the fourteen aftergrid skills didn't beat a generic instruction file on analysis questions. It did get colleagues warned more often, but didn't stop the changes.
 
 ## 1. Does installing the skills improve the answers? Not on these cases.
 

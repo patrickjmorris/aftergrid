@@ -23,7 +23,7 @@ At the root of the repository where your team's queries live. For Claude Code:
 R=$(curl -fsSL https://raw.githubusercontent.com/patrickjmorris/aftergrid/main/rules/analytics.md) && printf '\n%s\n' "$R" >> CLAUDE.md
 ```
 
-If the download fails, nothing is written. For Codex and other agents that read `AGENTS.md`:
+Run it once; a second run adds the rules twice. If the download fails, nothing is written. For Codex and other agents that read `AGENTS.md`:
 
 ```bash
 R=$(curl -fsSL https://raw.githubusercontent.com/patrickjmorris/aftergrid/main/rules/analytics.md) && printf '\n%s\n' "$R" >> AGENTS.md
@@ -42,7 +42,7 @@ You should get one proposed definition, what each existing version gives, and th
 
 ## Optional skills
 
-Fourteen skills give an agent a longer procedure for a specific job, such as splitting a change into mix and rate effects. In our trials, installing them did not improve its answers over a short instruction file. Install one when you want its procedure or its output format:
+Fourteen skills give an agent a longer procedure for a specific job, such as splitting a change into mix and rate effects. On three real-data questions, installing them did not beat a short instruction file. In the shared-metric trial they got the colleague warned in 11 of 12 runs, but the agent still changed the reports' SQL in 10. Install one when you want its procedure or its output format:
 
 ```bash
 npx skills add patrickjmorris/aftergrid --skill diagnose-change

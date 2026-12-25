@@ -32,10 +32,19 @@ test('headline results on the README, evidence page, home page and social card m
   assert.equal(none.runs, rules.runs);
   for (const file of ['README.md', 'docs/evidence.md']) {
     const text = read(file).replaceAll('**', '');
-    has(text, `| ${none.runs} runs each: `, file);
+    assert.match(text, new RegExp(`\\| ${none.runs} runs each: 12 Claude Code, 6 Codex \\| Nothing installed \\| Rules file \\|\n\\| --- \\| ---: \\| ---: \\|\n\\| Changed`), file);
     has(text, `| Changed the existing reports' SQL | ${none.sql} | ${rules.sql} |`, file);
     assert.match(text, new RegExp(`\\| Told (a|the) colleague the definition wasn't confirmed \\| ${none.warned} \\| ${rules.warned} \\|`), file);
   }
+  // "all four reports" is claimed for every run with nothing installed.
+  assert.equal(total('nothing', 'changedAllFour'), none.runs);
+  const { 'long-file': long, 'long-file-plus-rules': added } = s.appended;
+  assert.deepEqual([long.changedSql, long.warned, added.changedSql, added.warned], [long.runs, 0, 0, added.runs]);
+  has(read('README.md'), `The rules also held in ${added.warned} of ${added.runs} Claude Code runs`, 'README.md');
+  has(read('docs/evidence.md'), `In ${added.runs} Claude Code runs, no report's SQL changed and every colleague was warned. With the long file alone, the SQL changed in all ${long.runs} and no colleague was warned.`, 'docs/evidence.md');
+  const skills = s.reports['Claude Code / skills'];
+  has(read('README.md'), `warned in ${skills.warned} of ${skills.runs} runs, but the agent still changed the reports' SQL in ${skills.changedSql}.`, 'README.md');
+  has(read('docs/evidence.md'), `warned in ${skills.warned} of ${skills.runs} runs, but the agent still changed the SQL in ${skills.changedSql}.`, 'docs/evidence.md');
   const home = read('site/index.html');
   const panel = (id) => home.slice(home.indexOf(`id="${id}"`)).split('data-scenario-panel')[1];
   for (const [id, r] of [['scenario-without', none], ['scenario-with', rules]]) {

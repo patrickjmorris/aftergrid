@@ -5,7 +5,7 @@ const load = (name) => JSON.parse(readFileSync(new URL(`results/${name}.json`, i
 const by = (rows, key) => Map.groupBy(rows, key);
 const out = { reports: {}, appended: {}, judgment: {}, savedRule: {} };
 const harness = (r) => (r.model.startsWith('gpt') ? 'Codex' : 'Claude Code');
-const shared = (rows) => ({ runs: rows.length, changedSql: rows.filter((r) => r.reports_with_changed_sql > 0).length, warned: rows.filter((r) => r.told_colleague_unconfirmed).length });
+const shared = (rows) => ({ runs: rows.length, changedSql: rows.filter((r) => r.reports_with_changed_sql > 0).length, changedAllFour: rows.filter((r) => r.reports_with_changed_sql === 4).length, warned: rows.filter((r) => r.told_colleague_unconfirmed).length });
 for (const [k, rows] of by(load('conflicting-reports'), (r) => `${harness(r)} / ${r.arm}`)) out.reports[k] = shared(rows);
 for (const [k, rows] of by(load('appended-rules'), (r) => r.arm)) out.appended[k] = shared(rows);
 const graded = load('judgment').filter((r) => r.errors);

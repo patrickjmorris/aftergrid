@@ -6,7 +6,7 @@ This file is for agents working **on** aftergrid. Product vocabulary is in [`CON
 
 ## Product direction
 
-Rules first. In the [December 2026 trials](evals/2026-12-analytics-rules/README.md) the rules file stopped agents changing existing reports and passing off unconfirmed definitions, and installing the skills did not improve answers over a short instruction file. Lead with the rules and that evidence. Do not claim the skills improve judgment, or that an agent would miss something without them, unless a new trial shows it. Do not edit `rules/analytics.md` without rerunning the shared-metric trial; `tests/evals.test.mjs` pins the tested version.
+Rules first. In the [December 2026 trials](evals/2026-12-analytics-rules/README.md) the rules file stopped agents changing existing reports and passing off unconfirmed definitions, and installing the skills did not beat a short instruction file on analysis questions. Lead with the rules and that evidence. Do not claim the skills improve judgment, or that an agent would miss something without them, unless a new trial shows it. Do not edit `rules/analytics.md` without rerunning the shared-metric trial; `tests/evals.test.mjs` pins the tested version.
 
 Skills stay installable and optional. The Engine remains optional. Do not lead with CLI architecture, Instance layout, or publication machinery.
 
