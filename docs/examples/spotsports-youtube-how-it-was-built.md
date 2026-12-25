@@ -112,7 +112,7 @@ Those checks are in the skills you install.
 
 ## Run it on your own number
 
-Pick a number that moved and a person who has to decide something because of it. Start with [grill-question](../skills/grill-question.md) and work down this page. A CSV, a SQL client, or a notebook is enough. The [quickstart](../guides/quickstart.md) has the install.
+Pick a number that moved and a person who has to decide something because of it. Start with [grill-question](../skills/grill-question.md) and work down this page. A CSV, a SQL client, or a notebook is enough. The [quickstart](../guides/try-the-skills.md) has the install.
 
 ## Check it
 

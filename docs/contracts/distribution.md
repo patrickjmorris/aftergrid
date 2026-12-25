@@ -17,6 +17,7 @@ below is about a locally packed tarball and a locally installed plugin; publishi
 | `scripts/` | The shared validation library (`scripts/lib/`) and `scripts/fixture-safety.mjs`, which `src/` imports at runtime, plus the fixture tooling that comes with them. |
 | `schema/` | The canonical JSON Schemas `check` validates against. |
 | `hooks/` | The PreToolUse guard `aftergrid hook install` writes into Claude Code settings. |
+| `rules/` | `analytics.md`, the rules file the README leads with. |
 | `skills/` | The promoted skills, each with `agents/openai.yaml`, and `skills/README.md`. |
 | `.claude-plugin/` | The Claude Code plugin manifest. |
 | `docs/contracts/`, `docs/skills/` | The contracts the schemas cannot express, and a page per promoted skill. |

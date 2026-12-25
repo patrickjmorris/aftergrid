@@ -1,0 +1,3 @@
+(version 1)(allow default)
+(deny file-read* (literal "HOME_DIR/.claude/CLAUDE.md") (subpath "HOME_DIR/.claude/skills") (subpath "HOME_DIR/.claude/plugins") (subpath "HOME_DIR/.agents") (subpath "HOME_DIR/.codex") (subpath "HOME_DIR/Sites") (subpath "HOME_DIR/.local/share/chezmoi")
+ (regex #"^RUN_DIR/(cases|src|judge|messy|out|hand1/|messy1)") (literal "RUN_DIR/guide.md") (literal "RUN_DIR/guide2.md") (literal "RUN_DIR/plan.txt") (regex #"^RUN_DIR/PREREG"))

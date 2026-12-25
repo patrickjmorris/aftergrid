@@ -6,7 +6,7 @@ kicker: Worked example · Public data
 
 Two completed Findings from real agent runs: trips into the Congestion Relief Zone, and Citi Bike members' e-bike use. Both are in the repository and agent-reviewed. Neither has human publication approval. Their metric definitions are proposed, not approved.
 
-These use the Engine's retained-input and review workflow, so they are more involved than the [four-row quickstart](../guides/quickstart.md). The run log keeps the failed attempts.
+These use the Engine's retained-input and review workflow, so they are more involved than the [four-row case](../guides/try-the-skills.md). The run log keeps the failed attempts.
 
 ## A rise that did not survive its own check
 

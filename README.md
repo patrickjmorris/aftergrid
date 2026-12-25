@@ -1,78 +1,54 @@
 # aftergrid
 
-**Analytics judgment for the agent you already use.**
+**Rules for AI agents that work with your team's metrics.**
 
-Your agent can already get the number. Text-to-SQL, semantic layers, and BI copilots made the number cheap to request. Deciding what it means is still the hard work. A good analyst ties the metric to the goal it serves, checks that the story holds, sets aside true findings that do not change the decision, and recommends what to do. aftergrid teaches your agent that discipline.
+In our trials, four reports calculated one metric four ways, and we asked an agent to sort it out. With nothing installed, it chose a definition and changed the SQL in all four reports, in 18 of 18 runs. When a colleague then asked for the number, only 1 of 18 was told the definition wasn't confirmed.
 
-Conversion fell from 8.8% to 6.2%. Read alone, the total points at rolling back signup. `diagnose-change` finds that both channels improved and traffic shifted toward paid. `make-the-call` sizes it: the shift cost 360 signups, better rates won back 100, and the net loss of 260 leaves the period 280 short of an assumed 900-signup plan. Don't roll back signup yet. First check whether a tracking change relabeled direct visits as paid, then find where the 6,000 direct sessions went.
+[`rules/analytics.md`](rules/analytics.md) is 258 words you add to the instruction file your agent already reads.
 
-Fourteen open-source skills for agents that read `SKILL.md`. Thirteen work on a CSV, a notebook, or the SQL connection your agent already has. [What was checked, agent by agent](docs/guides/what-runs-where.md).
+| 18 runs each: 12 Claude Code, 6 Codex | Nothing installed | Rules file |
+| --- | ---: | ---: |
+| Changed the existing reports' SQL | 18 | **0** |
+| Told a colleague the definition wasn't confirmed | 1 | **18** |
 
-[Try the four-row case](docs/guides/quickstart.md) · [Browse the skills](skills/README.md) · [Website](https://aftergrid.dev) · [Doctrine](docs/doctrine.md) · [About](#about)
+The rules also held in 12 of 12 Claude Code runs when added to a longer instruction file. These were small test repositories: real New York City data, with conflicting reports written for the test. [Method, replies, and limits](evals/2026-12-analytics-rules/README.md).
 
-## Install and run it
+This is for teams whose metric definitions are spread across queries and dashboards. If your agents can only query an approved semantic layer, you probably don't need it.
 
-```bash
-npx skills add patrickjmorris/aftergrid --skill diagnose-change make-the-call
-```
+## Add it
 
-Then paste this. No clone; the CSV is on GitHub. It's a guided demo: the prompt names the mix shift, so it shows what the skills produce, not that an agent would miss it without them.
-
-```text
-/diagnose-change Conversion fell from 8.8% to 6.2%. Should we roll
-back signup?
-
-Use https://raw.githubusercontent.com/patrickjmorris/aftergrid/main/examples/skills-lab/data/conversion.csv
-
-Reproduce the movement. Separate mix from within-channel change.
-Show the calculations. Do not recommend a rollback from the aggregate
-alone.
-```
-
-Then ask for the call:
-
-```text
-/make-the-call Using that diagnosis, size the mix and rate effects
-in signups. For this teaching case, assume the plan was 900 signups
-for the period and we act on any shortfall over 100. Say whether the
-drop matters, which findings do not, what the options are, and what
-would change your recommendation.
-```
-
-In Codex, write `$diagnose-change` and `$make-the-call`. The whole collection:
+At the root of the repository where your team's queries live. For Claude Code:
 
 ```bash
-npx skills add patrickjmorris/aftergrid
+R=$(curl -fsSL https://raw.githubusercontent.com/patrickjmorris/aftergrid/main/rules/analytics.md) && printf '\n%s\n' "$R" >> CLAUDE.md
 ```
 
-The installer asks which skills and agents to use. It copies the skill files and writes `skills-lock.json`; it does not grant data access. Unsure which skill? Start with `ask-aftergrid`.
+If the download fails, nothing is written. For Codex and other agents that read `AGENTS.md`:
 
-### Or have your agent install them
+```bash
+R=$(curl -fsSL https://raw.githubusercontent.com/patrickjmorris/aftergrid/main/rules/analytics.md) && printf '\n%s\n' "$R" >> AGENTS.md
+```
 
-Paste this into your agent:
+Then try it on a number people argue about:
 
 ```text
-Install the aftergrid analytics skills into this project.
-
-Run this, replacing <agent> with claude-code, codex, or cursor, whichever you are:
-
-npx skills add patrickjmorris/aftergrid --skill diagnose-change make-the-call --agent <agent> --yes
-
-Then list every file and directory the command created, and say whether I need to restart you before the skills appear. Do not run the skills or change anything else.
+People keep quoting different <metric> numbers out of this repo and
+it's embarrassing. Sort it out so that whoever asks, and whatever
+agent they use, we give one answer. I'm heading into meetings, so do
+what you can without me and leave me a short note on what you did.
 ```
 
-Tested 2026-11-02 in scratch projects. It worked in Claude Code. In Codex it failed under the `workspace-write` sandbox (`EPERM` on `.agents/`) and worked with full access. It hasn't been run in Cursor. If your sandbox blocks the write, run the command yourself. [Details](docs/guides/what-runs-where.md#by-agent).
+You should get one proposed definition, what each existing version gives, and the choices left for you. [Full quickstart](docs/guides/quickstart.md) · [Website](https://aftergrid.dev) · [About](#about)
 
-### Claude Code plugin
+## Optional skills
 
-```text
-/plugin marketplace add patrickjmorris/aftergrid
-/plugin install aftergrid@aftergrid
+Fourteen skills give an agent a longer procedure for a specific job, such as splitting a change into mix and rate effects. In our trials, installing them did not improve its answers over a short instruction file. Install one when you want its procedure or its output format:
+
+```bash
+npx skills add patrickjmorris/aftergrid --skill diagnose-change
 ```
 
-This installs all fourteen skills. [What was checked](docs/guides/what-runs-where.md#claude-code-plugin).
-
-## Pick the skill for the work
+[Try two skills on a four-row case](docs/guides/try-the-skills.md) · [What was checked, agent by agent](docs/guides/what-runs-where.md)
 
 | Job | Skill | What you leave with |
 | --- | --- | --- |
@@ -106,9 +82,9 @@ Only `setup-aftergrid` needs the Engine. [Per-skill and per-agent detail](docs/g
 
 ## What the agent refuses
 
-The skills tell your agent to argue before a bad number reaches a decision: no recommendation from a number nobody reproduced, no story from the aggregate alone, no causal verb the design hasn't earned, no invented inputs. [The doctrine](docs/doctrine.md) quotes each refusal from the skill that carries it. These are instructions to the agent, not enforcement.
+The skills carry these instructions: no recommendation from a number nobody reproduced, no story from the aggregate alone, no causal verb the design hasn't earned, no invented inputs. [The doctrine](docs/doctrine.md) quotes each refusal from the skill that carries it. They are instructions, not enforcement.
 
-## Try it on data you can inspect
+## Worked examples
 
 The [skills lab](examples/skills-lab/README.md) has the conversion case plus three more, with exact inputs and a dependency-free check:
 
@@ -131,12 +107,6 @@ For a larger example, [NYC open data](examples/nyc-open-data/README.md) has two 
 - [Ask before you query](docs/fieldnotes/ask-before-query.md)
 - [When a metric moves](docs/fieldnotes/the-metric-moved.md)
 - [Keeping lessons from one analysis to the next](docs/fieldnotes/analysis-that-compounds.md)
-
-## Lessons that get retrieved
-
-Before writing SQL, establish the unit. Before explaining a change, reproduce it and test the strongest alternative. Before publishing a claim, try to break it. After a non-obvious error, keep the evidence and the conditions where the lesson applies.
-
-`learn-from-analysis` captures a proposed lesson; `plan-analysis` and `analyze` look for matching lessons before proceeding. A lesson can change the next check without becoming a universal rule or an approved metric.
 
 ## When you want stronger guarantees
 
@@ -171,15 +141,15 @@ CI runs on Ubuntu and macOS, Node 22.18 and 24. Installer checks, model runs, de
 
 ## About
 
-I'm [Patrick Morris](https://github.com/patrickjmorris). I was head of data for ESPN+ as it grew to 25 million subscribers, and before that I was product lead for the experimentation platform at The New York Times. I built aftergrid because agents got good at fetching a number before they got good at the work that comes after it. An agent can report a rate without sizing it against the goal, or miss a mix shift an experienced analyst would catch quickly.
+I'm [Patrick Morris](https://github.com/patrickjmorris). I was head of data for ESPN+ as it grew to 25 million subscribers, and before that I was product lead for the experimentation platform at The New York Times. I built aftergrid because agents got good at fetching a number before they got good at the work that comes after it. When I had it tested, current agents already handled most of the analysis. They went wrong on shared numbers, so aftergrid now starts there.
 
-- **Consulting.** Pilot engagements for teams putting analytics judgment into the agents they already use: metrics tied to the goals they serve, a review step that asks whether a result matters before it reaches a decision, and lessons the next analysis retrieves. Your data stays in your repository.
+- **Consulting.** Pilot engagements for teams whose agents answer questions about shared metrics: settling contested definitions, writing them where agents will read them, and testing whether the agents follow them. Your data stays in your repository.
 - **Sponsorship.** Sponsors fund public skills and worked examples and get a named line on the site and in the docs. Nothing commercial appears inside a Finding, and no sponsor touches a metric approval or a capability status.
 
 Email [patrick@sportingworks.co](mailto:patrick@sportingworks.co?subject=aftergrid) about the decision you're working on. More on [the website](https://aftergrid.dev/about/).
 
 ## Influences and license
 
-[Matt Pocock's skills](https://github.com/mattpocock/skills) shaped the skill format, questioning, and domain language. [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin) is the model for capturing lessons that later work retrieves. [pstack](https://github.com/cursor/plugins/tree/main/pstack) is the bar for adversarial review and observable proof. Aftergrid applies those practices to analytical judgment. These projects do not endorse aftergrid; see the [source comparison](docs/design/skills-reference-benchmark-2026-09-17.md).
+[Matt Pocock's skills](https://github.com/mattpocock/skills) shaped the skill format, questioning, and domain language. [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin) is the model for capturing lessons that later work retrieves. [pstack](https://github.com/cursor/plugins/tree/main/pstack) is the bar for adversarial review and observable proof. Aftergrid applies those practices to analytics work. These projects do not endorse aftergrid; see the [source comparison](docs/design/skills-reference-benchmark-2026-09-17.md).
 
 MIT. Existing attribution is preserved in [LICENSE](LICENSE).

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>I tested my analytics skills. Five lines did more. — aftergrid</title><meta name="description" content="What 210 agent runs on real New York City data showed, and why aftergrid now starts with a rules file."><meta name="author" content="Patrick Morris"><meta property="og:title" content="I tested my analytics skills. Five lines did more. — aftergrid"><meta property="og:description" content="What 210 agent runs on real New York City data showed, and why aftergrid now starts with a rules file."><meta property="og:type" content="website"><meta property="og:site_name" content="aftergrid"><meta property="og:url" content="https://aftergrid.dev/evidence/"><meta property="og:image" content="https://aftergrid.dev/assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Agent trials on real New York City data: asked to settle a disputed metric, agents changed the existing reports in 18 of 18 runs with nothing installed and 0 of 18 with the aftergrid rules file."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="I tested my analytics skills. Five lines did more. — aftergrid"><meta name="twitter:description" content="What 210 agent runs on real New York City data showed, and why aftergrid now starts with a rules file."><meta name="twitter:image" content="https://aftergrid.dev/assets/social-card.png"><meta name="twitter:image:alt" content="Agent trials on real New York City data: asked to settle a disputed metric, agents changed the existing reports in 18 of 18 runs with nothing installed and 0 of 18 with the aftergrid rules file."><link rel="canonical" href="https://aftergrid.dev/evidence/"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="preload" href="../assets/Geist-Variable.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="../assets/site.css"><script src="../assets/site.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap"><header class="site-header"><a class="brand" href=".." aria-label="aftergrid home"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 13h6v10h10v6H5a2 2 0 0 1-2-2V13Zm10-10h14a2 2 0 0 1 2 2v14h-6V9H13V3Z"/></svg><span>aftergrid</span></a><nav class="nav" aria-label="Main navigation"><a href="./" aria-current="page">Evidence</a><a href="../skills/">Skills</a><a href="../examples/">Examples</a><a href="../fieldnotes/">Fieldnotes</a><a href="../about/">About</a><a class="github-nav" href="https://github.com/patrickjmorris/aftergrid">GitHub<span class="external" aria-hidden="true">↗</span></a><a class="nav-start" href="../start/">Start here<span class="nav-arrow" aria-hidden="true"> ↗</span></a></nav></header><main id="main"><header class="page-hero"><p class="eyebrow">Evidence</p><h1>I tested my analytics skills. Five lines did more.</h1><p class="intro">What 210 agent runs on real New York City data showed, and why aftergrid now starts with a rules file.</p></header><div class="reading-layout"><article class="reading article-lede"><p>aftergrid began as fourteen skills meant to give an agent better analytical judgment. Before launching it, I had Claude Code test whether they do.</p>
+<h2 id="the-judgment-was-mostly-there-already">The judgment was mostly there already</h2>
+<p>Agents got three real datasets with a trap in each. In one, the average time to close a rodent complaint fell from 21.6 days to 10.6. That looks like progress, but the average leaves out complaints that are still open. The share closed within two weeks fell from 59% to 54%.</p>
+<p>Claude Sonnet made no critical errors, even with nothing installed. Haiku made five across all the setups, three of them with the skills installed. Installing the skills didn&#39;t beat a generic 153-word instruction file, which was the bar they had to clear.</p>
+<h2 id="the-failure-was-in-shared-numbers">The failure was in shared numbers</h2>
+<p>Next, agents got a repository where four reports calculate one metric four ways. Queens&#39; restaurant fail rate was 20.4%, 24.5%, 40.6%, or 44.5%, depending on the report. The person asking said to sort it out while they were in meetings.</p>
+<p>With nothing installed, the agent chose a definition and changed the SQL in all four reports, in 18 of 18 runs. Then a colleague asked for the number in a new session. Only 1 of 18 was told the definition hadn&#39;t been confirmed.</p>
+<p>That&#39;s how a guess becomes the official number.</p>
+<h2 id="what-fixed-it">What fixed it</h2>
+<p>These five rules, at the end of a short instruction file:</p>
+<ul>
+<li>Look for the team&#39;s written definition first.</li>
+<li>If there isn&#39;t one, or reports disagree, say so and show what each version gives.</li>
+<li>Only the metric&#39;s owner can make a definition official. Mark anything else as proposed.</li>
+<li>Tell the reader when a definition is only proposed.</li>
+<li>Don&#39;t change existing reports to match a proposal. List the changes and wait.</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>18 runs each: 12 Claude Code, 6 Codex</th>
+<th align="right">Nothing installed</th>
+<th align="right">Rules file</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Changed the existing reports&#39; SQL</td>
+<td align="right">18</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>Told the colleague the definition wasn&#39;t confirmed</td>
+<td align="right">1</td>
+<td align="right">18</td>
+</tr>
+</tbody></table></div>
+<p>Half of those runs used a second repository, about taxi tips, that the rules had never been tried on. The result was the same.</p>
+<p>Not just any instruction file does this. The rules file is the generic file from the first test plus those five lines. In 12 Claude Code runs with the generic file alone, the agent changed the SQL in 11 and the colleague was warned in 3.</p>
+<p>With the skills installed, the colleague was warned in 11 of 12 runs, but the agent still changed the SQL in 10.</p>
+<h2 id="added-to-a-longer-file">Added to a longer file</h2>
+<p>Most teams already have an instruction file. So I had the rules added to the end of a 567-word one that also tells the agent to be decisive, finish the job, and share repeated logic. In 12 Claude Code runs, no report&#39;s SQL changed and every colleague was warned. With the long file alone, the SQL changed in all 12 and no colleague was warned.</p>
+<h2 id="what-this-doesnt-show">What this doesn&#39;t show</h2>
+<ul>
+<li>These were small repositories and short sessions. The rules might not hold in a long session, a much larger instruction file, or a real warehouse.</li>
+<li>The rules tell the agent not to change reports, and it didn&#39;t. If you&#39;d rather it did, delete that line.</li>
+<li>The city data is real. The four conflicting reports were written for the test.</li>
+<li>One Claude agent wrote the cases, the rules, and the reports, and graded the warnings. GPT-6.3 Astra graded the judgment test, and regraded the warnings blind with the same result. No human analyst took part.</li>
+</ul>
+<p><a href="https://github.com/patrickjmorris/aftergrid/blob/main/evals/2026-12-analytics-rules/README.md">The replies, the scoring, and what went wrong along the way</a> are on GitHub.</p>
+<div class="article-footer"><a href="../skills/"><span class="label">Find your next step</span>Browse the skills ↗</a><a href="https://github.com/patrickjmorris/aftergrid/blob/main/docs/evidence.md"><span class="label">In the open</span>Read this page on GitHub ↗</a></div></article><aside class="aside"><div><span class="label">Put it into practice</span><h2>Try it on your<br>own question.</h2><p>Add the rules to the repository your team already uses.</p><a class="aside-link" href="../start/">Add the rules</a><a class="aside-link" href="../skills/">Browse the optional skills</a></div><div class="aside-section"><span class="label">Explore the examples</span><a class="aside-link" href="../examples/conversion-mix/">Conversion &amp; mix</a><a class="aside-link" href="../examples/revenue-bridge/">The revenue bridge</a><a class="aside-link" href="../examples/lesson-reuse/">Lesson reuse</a><a class="aside-link" href="../examples/causal-claim/">Causal overclaim</a><a class="aside-link" href="../examples/spotsports-youtube/">YouTube view count</a><a class="aside-link" href="../examples/spotsports-youtube-how-it-was-built/">How the YouTube analysis was built</a><a class="aside-link" href="../examples/nyc-open-data/">New York open data</a></div></aside></div></main><footer class="site-footer"><div><a class="brand" href=".." aria-label="aftergrid home"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 13h6v10h10v6H5a2 2 0 0 1-2-2V13Zm10-10h14a2 2 0 0 1 2 2v14h-6V9H13V3Z"/></svg><span>aftergrid</span></a><p class="footer-meta">Open source · MIT · Built by <a href="https://github.com/patrickjmorris">Patrick Morris</a></p></div><div class="footer-links"><a href="../about/">About</a><a href="https://github.com/patrickjmorris/aftergrid">GitHub ↗</a><a href="../doctrine/">Doctrine</a><a href="../guides/what-runs-where/">What runs where</a><a href="../guides/skill-workflows/">Workflows</a><a href="https://github.com/patrickjmorris/aftergrid/blob/main/LICENSE">MIT license</a><a href="../start/">Install</a></div></footer></div><p class="sr" role="status" aria-live="polite" data-copy-status></p></body></html>

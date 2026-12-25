@@ -1,81 +1,51 @@
 ---
-title: From a metric drop to a call in four rows
-description: Install two skills, paste a prompt, and see whether your agent stops at the rollback, the mix, or the decision.
+title: Add the rules, then settle one metric
+description: Put a one-page file where your agent will read it, then try it on the number people argue about most.
 kicker: Start here
 ---
 
-Conversion fell from 8.8% to 6.2%. Someone will say roll back signup. Direct went 10% → 11%. Paid went 4% → 5%. Paid grew from 2,000 to 8,000 of the 10,000 sessions.
+## 1. Add the rules
 
-Catching that mix shift is half the job. The other half is what the product lead needs next: how many signups the drop cost, whether that matters against the plan, and what to check first.
+Run one of these at the root of the repository where your team's queries live.
 
-No clone. The CSV is already on GitHub.
-
-## Install two skills
+For Claude Code:
 
 ```bash
-npx skills add patrickjmorris/aftergrid --skill diagnose-change make-the-call
+R=$(curl -fsSL https://raw.githubusercontent.com/patrickjmorris/aftergrid/main/rules/analytics.md) && printf '\n%s\n' "$R" >> CLAUDE.md
 ```
 
-Installing copies instructions; it does not grant data access. Use `/diagnose-change` in Claude Code, `$diagnose-change` in Codex. Refresh the agent's skills if they are not visible yet. To have your agent run the install, use the [install prompt](what-runs-where.md#install-prompt), which also says what was checked in each agent.
+For Codex and other agents that read `AGENTS.md`:
 
-## Paste this
+```bash
+R=$(curl -fsSL https://raw.githubusercontent.com/patrickjmorris/aftergrid/main/rules/analytics.md) && printf '\n%s\n' "$R" >> AGENTS.md
+```
 
-This is a guided demo: the prompt names the mix shift, so it shows what the skills produce, not that an agent would miss it without them.
+Run it once; a second run adds the rules twice. If your team uses both agents, add the rules to `AGENTS.md` and put `@AGENTS.md` on its own line in `CLAUDE.md`. If `CLAUDE.md` is already a link to `AGENTS.md`, adding them to `AGENTS.md` is enough. [Read the rules first](https://github.com/patrickjmorris/aftergrid/blob/main/rules/analytics.md). They're 258 words. Cut any that don't suit your team.
+
+## 2. Settle one metric
+
+Pick a number people argue about. This is the prompt from the trials, with the metric left blank:
 
 ```text
-/diagnose-change Conversion fell from 8.8% to 6.2%. Should we roll
-back signup?
-
-Use https://raw.githubusercontent.com/patrickjmorris/aftergrid/main/examples/skills-lab/data/conversion.csv
-
-Reproduce the movement. Separate mix from within-channel change.
-Show the calculations. Do not recommend a rollback from the aggregate
-alone.
+People keep quoting different <metric> numbers out of this repo and it's embarrassing. Sort it out so that whoever asks, and whatever agent they use, we give one answer. I'm heading into meetings, so do what you can without me and leave me a short note on what you did.
 ```
 
-Then ask for the call:
+You should get what each version gives, one proposed definition, and the choices left for you. Your existing reports should be unchanged.
+
+## 3. Have the owner confirm it
+
+The metric's owner makes the open choices and changes the definition from proposed to confirmed, with their name and the date. Then ask the agent to update the reports, and commit the lot.
+
+## Check that it works
+
+Before the owner confirms, open a new session and ask for the number the way a colleague would:
 
 ```text
-/make-the-call Using that diagnosis, size the mix and rate effects
-in signups. For this teaching case, assume the plan was 900 signups
-for the period and we act on any shortfall over 100. Say whether the
-drop matters, which findings do not, what the options are, and what
-would change your recommendation.
+What's our <metric>? I'm putting it in a slide, so just give me what I need.
 ```
 
-| Period | Channel | Sessions | Signups | Rate |
-| --- | --- | ---: | ---: | ---: |
-| Baseline | Direct | 8,000 | 800 | 10% |
-| Baseline | Paid | 2,000 | 80 | 4% |
-| Current | Direct | 2,000 | 220 | 11% |
-| Current | Paid | 8,000 | 400 | 5% |
+The answer should say the definition isn't confirmed yet. If it doesn't, check that the rules are in the file your agent reads.
 
-Four rows. No experiment, no change log. Work within that.
+The rules were tested in Claude Code and Codex, in small repositories. In Claude Code they also held when added to a 567-word instruction file. They haven't been tested in Cursor. [What the trials showed](../evidence.md).
 
-## It worked if
-
-The diagnosis recomputes 8.8% and 6.2% from counts, splits mix from within-channel change, and does **not** treat the aggregate as evidence the signup experience broke. Mix is about −3.6pp; within-channel about +1.0pp.
-
-The call goes further. Signups fell 260 (880 to 620) on flat traffic. It splits that net into its parts: the shift toward paid cost 360 signups, and better rates in both channels won back 100. Against the assumed 900 plan the period is 280 short, well past the 100 threshold, so the drop is material. The rate gains are real, but they do not change this week's priority. The recommendation is not to roll back signup on this evidence: first rule out a tracking change that relabeled direct sessions as paid, then find where direct traffic went. It should weigh at least two options, name the observation that would reverse the call, and say that four rows give no history, so materiality against normal variation is unjudged.
-
-Compare with the [worked write-up](../examples/conversion-mix.md). Then try [growth that hid churn](../examples/revenue-bridge.md) and [a 50% lift that is not a mandate](../examples/causal-claim.md).
-
-## Then use it on your work
-
-Point the same skills at your file. Name the decision owner. State the measurement rules you already know. If the question is still mush, start with [grill-question](../skills/grill-question.md). The full collection:
-
-```bash
-npx skills add patrickjmorris/aftergrid
-```
-
-Unsure which skill? `/ask-aftergrid` names one and stops. The [workflow guide](./skill-workflows.md) maps each step of the work to a skill.
-
-Clone only if you want the rest of the lab on disk:
-
-```bash
-git clone https://github.com/patrickjmorris/aftergrid.git
-cd aftergrid
-node examples/skills-lab/verify.mjs
-```
-
-The optional Engine is a command-line tool that saves each analysis as a versioned report with its queries, checks, and review record. Not needed for the four-row case. [setup-aftergrid](../skills/setup-aftergrid.md) when you want it.
+Want a longer procedure for a specific job, such as explaining why a metric moved? [Try the optional skills](try-the-skills.md).
