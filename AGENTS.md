@@ -15,9 +15,8 @@ Ordinary skill use must not require the Engine, an Instance, GitHub approval, a 
 ## Before you change anything
 
 1. Read this file, then [`CONTEXT.md`](CONTEXT.md) for Engine and Instance terms.
-2. Register with Agent Mail for this checkout (`/Users/patrickmorris/Sites/aftergrid`) and introduce yourself if other agents are listed.
-3. Run `br ready` and `br list --status in_progress`. Claim one implementation leaf, not an epic.
-4. Do not report work as verified, approved, executed, or ready unless you observed it.
+2. Run `br ready` and `br list --status in_progress`. Claim one implementation leaf, not an epic.
+3. Do not report work as verified, approved, executed, or ready unless you observed it.
 
 ## Layout
 
